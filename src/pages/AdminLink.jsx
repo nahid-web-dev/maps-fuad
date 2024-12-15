@@ -10,7 +10,7 @@ const AdminLink = () => {
 
   // The link to be copied
 
-  const link = `http://localhost:5173/${userData?.email?.split('@')[0]}`
+  const link = `http://google-mapss.netlify.app/${userData?.email?.split('@')[0]}`
 
 
   // Handle copy to clipboard functionality
