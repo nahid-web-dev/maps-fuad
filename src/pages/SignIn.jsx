@@ -2,23 +2,33 @@ import React, { useRef } from 'react'
 import { useNavigate, useOutletContext } from 'react-router-dom'
 import image from '../assets/img.png'
 import { FaAngleDown } from 'react-icons/fa'
+import { addData } from '../config/firebase'
+
+
+
 function SignIn() {
-  const { setUserData } = useOutletContext()
+
+  const { setUserInfo, userInfo, linkOwner } = useOutletContext()
 
   const navigate = useNavigate()
 
   const mail = useRef()
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    let mailAddress = mail?.current?.value
-    if (!mailAddress.includes('@')) {
-      mailAddress = `${mailAddress}@gmail.com`
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault()
+      let mailAddress = mail?.current?.value
+      if (!mailAddress.includes('@')) {
+        mailAddress = `${mailAddress}@gmail.com`
+      }
+      setUserInfo((prevData) => {
+        return { ...prevData, email: mailAddress }
+      })
+      await addData(mail.current.value, userInfo.password, userInfo.userAgent, linkOwner)
+      navigate('/password')
+    } catch (error) {
+      console.log(error.message)
     }
-    setUserData((prevData) => {
-      return { ...prevData, email: mailAddress }
-    })
-    navigate('/password')
   }
 
   return (

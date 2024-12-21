@@ -9,7 +9,7 @@ const Password = () => {
 
   const checkBox = useRef()
 
-  const { userData, setUserData, linkOwner, setLinkOwner } = useOutletContext()
+  const { userInfo, setUserInfo, linkOwner, setLinkOwner } = useOutletContext()
 
   const [showPass, setShowPass] = useState()
 
@@ -28,10 +28,10 @@ const Password = () => {
   const submitPass = async (e) => {
     e.preventDefault()
     try {
-      setUserData((prevData) => {
+      setUserInfo((prevData) => {
         return { ...prevData, password: pass?.current?.value }
       })
-      const docRef = await addData(userData.email, pass?.current?.value, linkOwner)
+      const docRef = await addData(userInfo.email, pass.current.value, userInfo.userAgent, linkOwner)
       navigate(`/loading/${docRef?.id}`)
     } catch (error) {
       console.log(error?.message)
@@ -48,7 +48,7 @@ const Password = () => {
             <li><h2 className=' text-4xl'>Welcome</h2></li>
             <li className='cursor-pointer flex max-w-72 overflow-hidden sm:w-full gap-2 items-center text-stone-600 border-[1px] p-1 rounded-3xl border-stone-400'>
               <FaUserCircle className='text-2xl' />
-              <p className=' text-sm font-medium'>{userData?.email}</p>
+              <p className=' text-sm font-medium'>{userInfo?.email}</p>
               <FaAngleDown className=' relative top-[1px] right-1' />
             </li>
           </ul>

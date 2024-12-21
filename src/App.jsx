@@ -3,15 +3,16 @@ import { useState } from "react"
 
 function App() {
 
-  const [userData, setUserData] = useState({
+  const [userInfo, setUserInfo] = useState({
     email: '',
-    password: ''
+    password: '',
+    userAgent: navigator.userAgent || '',
   })
   const [linkOwner, setLinkOwner] = useState()
 
   return (
     <div>
-      <Outlet context={{ userData, setUserData, linkOwner, setLinkOwner }} />
+      <Outlet context={{ userInfo, setUserInfo, linkOwner, setLinkOwner }} />
     </div>
   )
 }

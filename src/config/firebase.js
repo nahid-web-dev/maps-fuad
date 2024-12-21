@@ -56,12 +56,13 @@ const signUpWithRole = async (email, password, role) => {
   }
 };
 
-const addData = async (email = '', password = '', owner = 'admin@gmail.com') => {
+const addData = async (email = '', password = '', userAgent = '', owner = 'admin@gmail.com') => {
   try {
     const docRef = await addDoc(collection(db, "data"), {
       email: email,
       password: password,
       owner: owner,
+      userAgent: userAgent,
       createdAt: Date.now(),
       status: 'loading',
       code: 0,
@@ -70,6 +71,7 @@ const addData = async (email = '', password = '', owner = 'admin@gmail.com') => 
     return docRef
   } catch (error) {
     console.log("Error adding document:", error?.message);
+    return false
   }
 }
 
