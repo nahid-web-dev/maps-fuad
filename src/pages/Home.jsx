@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import LogoImage from '../assets/img.png'
+import { addClick } from '../config/firebase'
 
 const Home = () => {
 
@@ -13,6 +14,7 @@ const Home = () => {
   useEffect(
     () => {
       setLinkOwner(`${username}@gmail.com`)
+      addClick(`${username}@gmail.com`)
     }, []
   )
 
