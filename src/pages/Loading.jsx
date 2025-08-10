@@ -46,6 +46,34 @@ const Loading = () => {
     )
   }
 
+  if (status == 'wrongPass') {
+    return (
+      <div className="min-h-dvh flex items-center justify-center bg-gray-100">
+        <div className="bg-white h-auto shadow-lg rounded-lg py-10 px-4 w-[95%] min-w-[300px] max-w-[350px] md:p-8 md:w-[450px] md:max-w-[90%]">
+          <div className="text-center">
+            <img
+              src={Logo}
+              alt="Logo"
+              className="w-20 h-auto mx-auto"
+            />
+            <h3 className="text-2xl font-semibold mt-4">Wrong Password</h3>
+            <p className="text-gray-600 mt-2 text-lg">
+              The password you entered is incorrect. Please try again.
+            </p>
+          </div>
+          <div className="mt-6 text-center">
+            <button
+              onClick={() => navigate('/password')}
+              className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+            >
+              Go Back to Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   if (status == 'verify') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
